@@ -8,7 +8,7 @@ spec:
   - image: nginx
     name: nginx
     volumeMounts:
-    - mountPath: /var/logs/nginx
+    - mountPath: /var/log/nginx
       name: nginx-logs
 
   - name: almalinux
@@ -19,7 +19,6 @@ spec:
     - mountPath: /mnt/nginx-log
       name: nginx-logs
       readOnly: true
-
 
   volumes:
   - name: nginx-logs
