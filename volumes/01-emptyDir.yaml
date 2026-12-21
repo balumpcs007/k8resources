@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  namespace: default
+spec:
+  containers:
+  - image: nginx
+    name: nginx
+    volumeMounts:
+    - mountPath: /var/logs/nginx
+      name: nginx-log
+
+  - name: almalinux
+    image: almalinux:9
+    command: ["sleep","10000"]
+  
+    volumeMounts:
+    - mountPath: /mng/nginx-log
+      name: nginx-log
+
+
+  volumes:
+  - name: nginx-log
+    emptyDir:
+      sizeLimit: 100Mi
