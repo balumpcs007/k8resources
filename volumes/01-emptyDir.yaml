@@ -9,18 +9,19 @@ spec:
     name: nginx
     volumeMounts:
     - mountPath: /var/logs/nginx
-      name: nginx-log
+      name: nginx-logs
 
   - name: almalinux
     image: almalinux:9
     command: ["sleep","10000"]
   
     volumeMounts:
-    - mountPath: /mng/nginx-log
-      name: nginx-log
+    - mountPath: /mnt/nginx-log
+      name: nginx-logs
+      readOnly: true
 
 
   volumes:
-  - name: nginx-log
+  - name: nginx-logs
     emptyDir:
       sizeLimit: 100Mi
